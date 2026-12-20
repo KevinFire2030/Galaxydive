@@ -8,7 +8,7 @@ android {
     // Package native libraries unchanged so builds match with or without the NDK.
     packaging.jniLibs.keepDebugSymbols += "**/*.so"
     defaultConfig {
-        applicationId = "inc.fun.joyride"
+        applicationId = "io.github.kevinfire2030.galaxydive"
         minSdk = 33
         targetSdk = 37
         versionCode = 26

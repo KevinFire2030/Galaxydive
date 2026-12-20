@@ -1,5 +1,14 @@
 # Changelog
 
+## Galaxydive, based on Joyride 0.1.25
+
+- Rename the app to Galaxydive and install it as `io.github.kevinfire2030.galaxydive`,
+  so it can sit alongside Joyride.
+- Add a new launcher icon and package mark. Credit Joyride on the home screen and link
+  to the original project instead of its Discord.
+
+The entries below are from Joyride.
+
 ## 0.1.25
 
 - Switch ChatGPT accounts or workspaces from the **•••** menu. Joyride now sends

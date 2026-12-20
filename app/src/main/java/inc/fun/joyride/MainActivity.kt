@@ -133,7 +133,7 @@ class MainActivity : ComponentActivity() {
             Page.ACCESS -> SetupView(this, true, ::goBack, ::enableAccess, ::skip)
             Page.HOME -> HomeView(this, {
                 if (live) SkydiveForeground.active?.end() else startVoice()
-            }, ::options) { browse(Uri.parse("https://discord.gg/qYBbGmwBhr")) }
+            }, ::options) { browse(Uri.parse("https://github.com/fundotinc/joyride")) }
         }
         pages.addView(screen, MATCH_PARENT, MATCH_PARENT)
         if (intro != null) {
@@ -320,7 +320,7 @@ class MainActivity : ComponentActivity() {
                     is ChatLogin.ExchangeFailed -> "OpenAI couldn’t complete sign-in (HTTP ${failure.status}). Try again."
                     else -> "Sign-in didn’t finish. Check your browser and try again."
                 }
-                if (failure != null) android.util.Log.w("Joyride", "Sign-in failed: " + failure.javaClass.simpleName)
+                if (failure != null) android.util.Log.w("Galaxydive", "Sign-in failed: " + failure.javaClass.simpleName)
                 visible.value?.refresh()
             }
         }
@@ -336,7 +336,7 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
             accessStep = AccessStep.RETRY
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, "Touch and hold Joyride, then tap App info.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Touch and hold Galaxydive, then tap App info.", Toast.LENGTH_LONG).show()
         }
     }
 

@@ -160,7 +160,7 @@ class SetupTest {
                 override fun startActivity(intent: Intent) { opened = intent }
             }
             val credit = HomeView(host, {}, {}, {}).descendants().filterIsInstance<TextView>()
-                .single { it.text.toString() == "An experiment by fun.inc\nNot affiliated with OpenAI" }
+                .single { it.text.toString() == "Based on Joyride by fun.inc\nNot affiliated with OpenAI or Samsung" }
             val text = credit.text as Spanned
             val link = credit.urls.single()
             assertEquals("fun.inc", text.toString().substring(text.getSpanStart(link), text.getSpanEnd(link)))
@@ -191,7 +191,7 @@ class SetupTest {
                 assertTrue(a.button("Sign in with ChatGPT").isShown)
             }
             scenario.awaitText("I'm powered by ChatGPT")
-            scenario.awaitText("While in use, Joyride shares microphone and screen input with ChatGPT.")
+            scenario.awaitText("While in use, Galaxydive shares microphone and screen input with ChatGPT.")
             scenario.awaitText("Sign in with ChatGPT")
             scenario.onActivity { a ->
                 val signIn = a.controls().filterIsInstance<SetupView>().single()
@@ -217,7 +217,7 @@ class SetupTest {
                 assertTrue(eligibility.movementMethod is LinkMovementMethod)
                 assertEquals("https://openai.com/index/meet-skydive/", eligibility.urls.single().url)
                 assertTrue(context.getString(R.string.switch_account) in texts)
-                assertTrue("Join our Discord" in texts)
+                assertTrue("View the original project" in texts)
                 assertFalse("Back to home" in texts)
                 assertTrue(home.descendants().none { it is Button && it.text == "Start" && it.parent is View &&
                     (it.parent as View).visibility == View.VISIBLE })
@@ -247,7 +247,7 @@ class SetupTest {
                 assertEquals(1, a.controls().filterIsInstance<Button>().count())
                 assertTrue(a.controls().none { it is EditText })
                 val start = a.button("Start")
-                assertEquals("Start Joyride with voice", start.contentDescription)
+                assertEquals("Start Galaxydive with voice", start.contentDescription)
                 assertTrue(start.isLongClickable)
                 start.performClick()
                 assertTrue(a.button("Enable app access").isEnabled)
@@ -317,7 +317,7 @@ class SetupTest {
             val widget = idle.apply(context, FrameLayout(context))
             fun checkIdle() {
                 assertEquals(View.VISIBLE, widget.visibility)
-                assertEquals("Start Joyride", widget.contentDescription)
+                assertEquals("Start Galaxydive", widget.contentDescription)
                 assertTrue(widget.hasOnClickListeners())
             }
             checkIdle()
@@ -336,7 +336,7 @@ class SetupTest {
         val provider = AppWidgetManager.getInstance(context).installedProviders
             .single { it.provider.packageName == context.packageName }
         assertEquals(context.getString(R.string.app_name), context.applicationInfo.loadLabel(context.packageManager).toString())
-        assertEquals("Start Joyride", provider.loadLabel(context.packageManager))
+        assertEquals("Start Galaxydive", provider.loadLabel(context.packageManager))
         assertEquals("Start a voice session with Joy.", provider.loadDescription(context).toString())
         assertEquals(1, provider.targetCellWidth)
         assertEquals(1, provider.targetCellHeight)

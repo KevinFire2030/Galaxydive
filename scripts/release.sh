@@ -10,7 +10,7 @@ if [ ! -x "$tools/zipalign" ] || [ ! -x "$tools/apksigner" ]; then
     echo "Install Android Build Tools 37.0.0 or 36.0.0" >&2
     exit 1
 fi
-keydir=${SKYDROID_KEY_DIR:-"$HOME/.local/share/skydroid"}
+keydir=${SKYDROID_KEY_DIR:-"$HOME/.local/share/galaxydive"}
 export SKYDROID_STORE="$keydir/release.p12"
 test -r "$keydir/password" && test -r "$SKYDROID_STORE" || {
     echo "Missing signing files in $keydir" >&2

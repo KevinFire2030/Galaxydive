@@ -1,0 +1,1 @@
+The first release of 지니. Rub the lamp to call the genie, then say your wish. His portrait stays at the top center of the screen while he works.

@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.kevinfire2030.galaxydive"
         minSdk = 33
         targetSdk = 37
-        versionCode = 26
-        versionName = "0.1.25"
+        versionCode = 27
+        versionName = "1.0"
         ndk { abiFilters += "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,7 +30,7 @@ android {
         signingConfigs.create("prototype") {
             storeFile = file(releaseStore)
             storePassword = providers.environmentVariable("SKYDROID_PASSWORD").get()
-            keyAlias = "skydroid"
+            keyAlias = "galaxydive"
             keyPassword = storePassword
         }
     }

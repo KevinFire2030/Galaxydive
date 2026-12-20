@@ -16,6 +16,10 @@ You need:
 - An ARM64 phone running **Android 13 or later**
 - A ChatGPT account with access to Skydive. See the [OpenAI announcement](https://openai.com/index/meet-skydive/) for eligibility.
 
+## Install
+
+Download `galaxydive.apk` from the [latest release](https://github.com/KevinFire2030/Galaxydive/releases/latest) and open it on the phone.
+
 ## How to use
 
 1. Rub the lamp to call the genie.
@@ -32,7 +36,7 @@ While the genie is working, his portrait stays at the top center of the screen i
 Use JDK 21, Android SDK 37, Build Tools 37.0.0 or 36.0.0, and Node 24+. Set `JAVA_HOME` and `ANDROID_HOME`.
 
 For a debug build, run `./gradlew assembleDebug` and install `app/build/outputs/apk/debug/app-debug.apk`.
-The app appears as **지니** with the accessibility service **지니 제어**.
+It installs next to the release app under the same name, **지니**, with its own sign-in and accessibility service.
 
 ```sh
 ./gradlew testDebugUnitTest lintRelease
@@ -48,7 +52,7 @@ The [device benchmark](docs/benchmark.md) runs locally without a ChatGPT account
 
 ## Release
 
-`./scripts/release.sh` tests, signs and verifies a release build as `galaxydive.apk`. Create your own signing key first. Point `SKYDROID_KEY_DIR` at a folder that holds `release.p12` (alias `skydroid`) and its one-line `password` file. Never commit these files.
+`./scripts/release.sh` tests, signs and verifies a release build as `galaxydive.apk`. Point `SKYDROID_KEY_DIR` (default `~/.local/share/galaxydive`) at the folder that holds `release.p12` (alias `galaxydive`) and its one-line `password` file. Keep a backup: updates must be signed with the same key. Never commit these files.
 
 ## License and credits
 

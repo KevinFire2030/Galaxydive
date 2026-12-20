@@ -1,6 +1,8 @@
 # Changelog
 
-## Galaxydive, based on Joyride 0.1.25
+## 1.0
+
+The first release of Galaxydive, based on Joyride 0.1.25.
 
 - Rename the app to Galaxydive and install it as `io.github.kevinfire2030.galaxydive`,
   so it can sit alongside Joyride.

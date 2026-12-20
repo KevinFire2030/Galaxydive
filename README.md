@@ -1,5 +1,7 @@
 # <img src="docs/genie/icon.png" width="48" height="48" align="absmiddle" alt=""> Genie (Galaxydive)
 
+**한국어** | [English](README%28en%29.md)
+
 **말만 하세요. Genie가 소원을 들어드려요.**
 
 > 천 년 동안 요술램프에 살던 Genie가 새 집을 찾았습니다. 바로 당신의 갤럭시입니다.
@@ -15,57 +17,57 @@ https://github.com/user-attachments/assets/c1c5b475-82d4-4914-befd-7b9d7fba83f8
 
 영상이 안 보이면 [영상 파일](docs/video/genie-intro.mp4)을 열어 보세요. 알람을 맞추는 장면은 이해를 돕는 예시 화면입니다.
 
-## About
+## Genie는 어떤 앱인가요?
 
-Genie is a voice assistant that operates a Samsung Galaxy phone for you. The project is called Galaxydive and is based on [Joyride](https://github.com/fundotinc/joyride), an experimental Android port of OpenAI's Skydive by [fun.inc](https://fun.inc/).
+Genie는 삼성 갤럭시 폰을 말로 조작하게 해 주는 음성 비서입니다. 프로젝트 이름은 Galaxydive이고, [fun.inc](https://fun.inc/)가 OpenAI의 Skydive를 안드로이드로 옮긴 실험 프로젝트 [Joyride](https://github.com/fundotinc/joyride)를 바탕으로 만들었습니다.
 
-The story is marketing. The genie can do what Skydive can do by tapping, swiping and typing in the apps on your phone, and it can make mistakes. Watch it closely and don't use it for payments or other things you can't undo.
+요술램프 이야기는 재미를 위한 것입니다. Genie는 폰에 있는 앱을 누르고, 밀고, 글자를 입력해서 Skydive가 할 수 있는 일을 합니다. 실수할 수도 있으니 쓰는 동안 화면을 잘 지켜보세요. 결제처럼 되돌릴 수 없는 일에는 쓰지 마세요.
 
-You need:
+준비물:
 
-- An ARM64 phone running **Android 13 or later**
-- A ChatGPT account with access to Skydive. See the [OpenAI announcement](https://openai.com/index/meet-skydive/) for eligibility.
+- **Android 13 이상**을 쓰는 ARM64 폰
+- Skydive를 쓸 수 있는 ChatGPT 계정. 쓸 수 있는 계정인지는 [OpenAI 안내](https://openai.com/index/meet-skydive/)에서 확인하세요.
 
-## Install
+## 설치
 
-Download `galaxydive.apk` from the [latest release](https://github.com/KevinFire2030/Galaxydive/releases/latest) and open it on the phone.
+[최신 릴리스](https://github.com/KevinFire2030/Galaxydive/releases/latest)에서 `galaxydive.apk`를 내려받아 폰에서 여세요.
 
-## How to use
+## 사용법
 
-1. Rub the lamp to call the genie.
-2. Sign in with ChatGPT.
-3. Tap **앱 조작 허용하기**. In Galaxy settings, go to **접근성 → 설치된 앱 → Genie 제어** and turn on the top switch.
-4. Tap **시작** and say your wish.
+1. 램프를 문질러 Genie를 부르세요.
+2. ChatGPT로 로그인하세요.
+3. **앱 조작 허용하기**를 누르세요. 갤럭시 설정에서 **접근성 → 설치된 앱 → Genie 제어**로 들어가 맨 위 스위치를 켜세요.
+4. **시작**을 누르고 소원을 말하세요.
 
-To start from Quick Settings, open the **•••** menu and choose **빠른 설정에 추가**. To add a home screen widget, choose **홈 화면에 위젯 추가**.
+빠른 설정에서 시작하려면 **•••** 메뉴에서 **빠른 설정에 추가**를 누르세요. 홈 화면 위젯은 **홈 화면에 위젯 추가**로 넣을 수 있습니다.
 
-While the genie is working, his portrait stays at the top center of the screen in every app. During a session, the app shares your screen and microphone audio with OpenAI. Return to Genie and tap **중지** to end sharing. Sessions end automatically after 10 minutes.
+Genie가 일하는 동안에는 어떤 앱을 쓰든 화면 위쪽 가운데에 Genie 얼굴이 보입니다. 이때 화면과 마이크 소리가 OpenAI로 전송됩니다. 끝내려면 Genie 앱으로 돌아가 **중지**를 누르세요. 10분이 지나면 자동으로 끝납니다.
 
-## Develop
+## 개발
 
-Use JDK 21, Android SDK 37, Build Tools 37.0.0 or 36.0.0, and Node 24+. Set `JAVA_HOME` and `ANDROID_HOME`.
+JDK 21, Android SDK 37, Build Tools 37.0.0 또는 36.0.0, Node 24 이상이 필요합니다. `JAVA_HOME`과 `ANDROID_HOME`을 설정하세요.
 
-For a debug build, run `./gradlew assembleDebug` and install `app/build/outputs/apk/debug/app-debug.apk`.
-It installs next to the release app under the same name, **Genie**, with its own sign-in and accessibility service.
+디버그 앱은 `./gradlew assembleDebug`로 만들고 `app/build/outputs/apk/debug/app-debug.apk`를 설치하면 됩니다.
+정식 앱과 이름이 똑같이 **Genie**이지만 따로 설치되며, 로그인과 접근성 설정도 따로 합니다.
 
 ```sh
 ./gradlew testDebugUnitTest lintRelease
 node --test tests/*.test.mjs
-./gradlew connectedDebugAndroidTest  # Set ANDROID_SERIAL first
+./gradlew connectedDebugAndroidTest  # 먼저 ANDROID_SERIAL을 설정하세요
 ```
 
-The application ID is `io.github.kevinfire2030.galaxydive`. The source packages keep the upstream name `inc.fun.joyride` so changes from Joyride are easier to merge.
+애플리케이션 ID는 `io.github.kevinfire2030.galaxydive`입니다. Joyride의 변경 사항을 쉽게 합칠 수 있도록 소스 패키지는 원래 이름인 `inc.fun.joyride`를 그대로 씁니다.
 
-The genie, lamp, launcher icon and pointer are drawn in [docs/genie/render.py](docs/genie/render.py). Run it to export every image again.
+Genie, 램프, 앱 아이콘, 포인터는 [docs/genie/render.py](docs/genie/render.py)로 그렸습니다. 이 파일을 실행하면 모든 그림을 다시 만듭니다.
 
-The [device benchmark](docs/benchmark.md) runs locally without a ChatGPT account.
+[기기 벤치마크](docs/benchmark.md)는 ChatGPT 계정 없이 폰에서 바로 돌릴 수 있습니다.
 
-## Release
+## 릴리스
 
-`./scripts/release.sh` tests, signs and verifies a release build as `galaxydive.apk`. Point `SKYDROID_KEY_DIR` (default `~/.local/share/galaxydive`) at the folder that holds `release.p12` (alias `galaxydive`) and its one-line `password` file. Keep a backup: updates must be signed with the same key. Never commit these files.
+`./scripts/release.sh`는 릴리스 빌드를 테스트하고 서명한 뒤 검증해서 `galaxydive.apk`로 만듭니다. `SKYDROID_KEY_DIR`(기본값 `~/.local/share/galaxydive`)에는 `release.p12`(별칭 `galaxydive`)와 한 줄짜리 `password` 파일이 든 폴더를 지정하세요. 업데이트도 같은 키로 서명해야 하니 꼭 백업해 두세요. 이 파일들은 절대 커밋하지 마세요.
 
-## License and credits
+## 라이선스와 출처
 
-[MIT License](LICENSE), copyright Thomas Dimson and contributors. The setup artwork code in `app/src/main/java/inc/fun/joyride/art` is licensed under [Apache 2.0](app/src/main/assets/licenses/nos-setup.txt).
+[MIT 라이선스](LICENSE)이며 저작권은 Thomas Dimson과 기여자들에게 있습니다. `app/src/main/java/inc/fun/joyride/art`의 설정 화면 그림 코드는 [Apache 2.0](app/src/main/assets/licenses/nos-setup.txt) 라이선스를 따릅니다.
 
-Galaxydive is an independent project. It is not affiliated with OpenAI, Samsung or fun.inc.
+Galaxydive는 독립 프로젝트이며 OpenAI, 삼성, fun.inc와 관련이 없습니다.

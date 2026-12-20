@@ -43,6 +43,19 @@ Genie는 삼성 갤럭시 폰을 말로 조작하게 해 주는 음성 비서입
 
 Genie가 일하는 동안에는 어떤 앱을 쓰든 화면 위쪽 가운데에 Genie 얼굴이 보입니다. 이때 화면과 마이크 소리가 OpenAI로 전송됩니다. 끝내려면 Genie 앱으로 돌아가 **중지**를 누르세요. 10분이 지나면 자동으로 끝납니다.
 
+## 동작 원리
+
+화면을 이해하고 무엇을 누를지 정하는 AI는 OpenAI 서버의 Skydive입니다. Genie는 폰에서 화면과 소리를 보내고, 돌아온 명령을 실행합니다.
+
+1. ChatGPT 계정으로 로그인합니다. API 키는 쓰지 않으며, 접속 토큰은 폰에 암호화해 저장합니다.
+2. **시작**을 누르면 `https://chatgpt.com/realtime/sd`에 세션을 요청하고 WebRTC로 연결합니다.
+3. 화면 영상과 마이크 소리를 실시간으로 보냅니다.
+4. Skydive가 이동, 누르기, 밀기, 글자 입력 같은 명령을 보냅니다.
+5. Genie가 명령을 검사한 뒤 Android 접근성 기능으로 실행합니다. 바뀐 화면을 다시 보내며 이 과정을 되풀이합니다.
+
+> [!WARNING]
+> **비공식 연결입니다.** Genie는 공개된 개발자 API가 아니라 ChatGPT 앱용 Skydive 주소에 접속합니다. 서버가 아직 Android를 지원하지 않아 기기 종류를 `macos`로 알립니다([코드](kernel/service/src/inc/fun/joyride/skydive/SkydiveSignaling.java)). OpenAI가 방식을 바꾸거나 접속을 막으면 예고 없이 작동하지 않을 수 있습니다. 쓰기 전에 OpenAI 이용약관을 확인하고, 본인 책임으로 사용하세요.
+
 ## 개발
 
 JDK 21, Android SDK 37, Build Tools 37.0.0 또는 36.0.0, Node 24 이상이 필요합니다. `JAVA_HOME`과 `ANDROID_HOME`을 설정하세요.

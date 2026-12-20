@@ -45,6 +45,19 @@ To start from Quick Settings, open the **•••** menu and choose **빠른 �
 
 While Genie is working, its portrait stays at the top center of the screen in every app. During a session, the app shares your screen and microphone audio with OpenAI. Return to Genie and tap **중지** (Stop) to end sharing. Sessions end automatically after 10 minutes.
 
+## How it works
+
+The AI that understands the screen and decides what to tap is Skydive, running on OpenAI's servers. Genie sends it the phone's screen and sound, then carries out the commands that come back.
+
+1. You sign in with your ChatGPT account. Genie doesn't use an API key, and it stores the access token encrypted on the phone.
+2. When you tap **시작** (Start), Genie requests a session from `https://chatgpt.com/realtime/sd` and connects over WebRTC.
+3. It streams the screen and microphone audio in real time.
+4. Skydive sends commands such as move, tap, swipe and type.
+5. Genie checks each command and carries it out through Android Accessibility. It then sends the updated screen, and the cycle repeats.
+
+> [!WARNING]
+> **This is an unofficial connection.** Genie connects to the Skydive address meant for the ChatGPT app, not to a public developer API. The server doesn't support Android yet, so Genie reports its platform as `macos` ([code](kernel/service/src/inc/fun/joyride/skydive/SkydiveSignaling.java)). If OpenAI changes or blocks this access, Genie can stop working without notice. Check OpenAI's terms before you use it, and use it at your own risk.
+
 ## Develop
 
 Use JDK 21, Android SDK 37, Build Tools 37.0.0 or 36.0.0, and Node 24+. Set `JAVA_HOME` and `ANDROID_HOME`.

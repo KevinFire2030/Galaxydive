@@ -7,6 +7,8 @@ android {
     dependenciesInfo { includeInApk = false }
     // Package native libraries unchanged so builds match with or without the NDK.
     packaging.jniLibs.keepDebugSymbols += "**/*.so"
+    // People download this APK directly. Compressed libraries halve its size.
+    packaging.jniLibs.useLegacyPackaging = true
     defaultConfig {
         applicationId = "io.github.kevinfire2030.galaxydive"
         minSdk = 33

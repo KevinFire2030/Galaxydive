@@ -26,16 +26,19 @@ class LoopbackTest {
         check(send(DataChannel.Buffer(ByteBuffer.wrap(value.toByteArray()), false)))
     }
 
-    @Test fun accessRefusalCrossesTheEmbeddedBridge(): Unit = runBlocking {
-        val outcome = CompletableDeferred<SkydiveCalls.Outcome>()
-        val calls = SkydiveCalls(context, {}, { fail("Unexpected session") },
-            { outcome.complete(it) }) { _, _, _ -> fail("Unexpected input") }
-        try {
-            calls.post("start", JSONObject().put("id", "test").put("task", ""))
-            calls.post("event", """{"type":"error","error":{"code":"access_denied"}}""")
-            assertEquals(SkydiveCalls.Outcome.ACCESS_DENIED, withTimeout(5000) { outcome.await() })
-        } finally {
-            calls.close()
+    @Test fun refusalsCrossTheEmbeddedBridge(): Unit = runBlocking {
+        for ((code, expected) in listOf("access_denied" to SkydiveCalls.Outcome.ACCESS_DENIED,
+            "usage_limit_reached" to SkydiveCalls.Outcome.LIMITED, "internal_error" to SkydiveCalls.Outcome.FAILED)) {
+            val outcome = CompletableDeferred<SkydiveCalls.Outcome>()
+            val calls = SkydiveCalls(context, {}, { fail("Unexpected session") },
+                { outcome.complete(it) }) { _, _, _ -> fail("Unexpected input") }
+            try {
+                calls.post("start", JSONObject().put("id", "test").put("task", ""))
+                calls.post("event", """{"type":"error","error":{"code":"$code"}}""")
+                assertEquals(code, expected, withTimeout(5000) { outcome.await() })
+            } finally {
+                calls.close()
+            }
         }
     }
 

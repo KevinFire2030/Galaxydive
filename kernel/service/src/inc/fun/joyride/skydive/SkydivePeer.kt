@@ -64,6 +64,7 @@ internal class SkydivePeer(private val owner: SkydiveForeground, private val tas
         when (outcome) {
             SkydiveCalls.Outcome.FINISHED -> finish(null)
             SkydiveCalls.Outcome.FAILED -> finish("연결이 거절되거나 중단됐어요")
+            SkydiveCalls.Outcome.LIMITED -> finish("Skydive 사용 한도에 도달했어요. 나중에 다시 시도하세요.")
             SkydiveCalls.Outcome.ACCESS_DENIED -> finish("이 계정으로는 Skydive를 쓸 수 없어요", denied = true)
         }
     }, owner::dispatch)

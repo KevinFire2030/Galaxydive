@@ -37,6 +37,7 @@ function serviceError(event, beforeCreation) {
     'timing','monotonic','freshness','model','context','input','audio','video','transport','computer',
     'session','unsupported','invalid','missing','required','unknown','expected','allowed','unavailable',
     'command','status','result','results','interrupted','cancelled','failed','code','timestamp','error','value',
+    'limits','usage','exceeded','credits','plan','upgrade','region','country','version','client','busy','server','internal',
   ].filter(name => terms.includes(name));
   const error = Error('Skydive service error' + (categories.length ? ' (' + categories.join(',') + ')' : ''));
   // Only a refusal before session.created guarantees that neither text
@@ -44,6 +45,8 @@ function serviceError(event, beforeCreation) {
   if (beforeCreation && categories.includes('platform')) error.code = 'SKYDIVE_PLATFORM';
   else if (beforeCreation && /\b(entitlement|forbidden|not entitled|access denied|permission denied|no access|not have access|(?:don|doesn) t have access|skydive access required|skydive (is )?not enabled)\b/.test(terms.join(' ')))
     error.code = 'SKYDIVE_ACCESS';
+  // Running out of usage can refuse or end a session at any point. Waiting helps, unlike other failures.
+  else if (categories.some(name => ['quota','limit','limits','credits'].includes(name))) error.code = 'SKYDIVE_LIMIT';
   return error;
 }
 

@@ -26,7 +26,12 @@ const timers = {setTimeout(ms, _, {signal}) {
 }};
 const Buffer = {byteLength: utf8Size};
 const console = {error() {}};
-function finish(error) { endCall(Boolean(error), error?.code === 'SKYDIVE_ACCESS'); }
+// Errors raised by this protocol code use fixed words, so they are safe to log.
+// The engine's own errors can quote data. Report only their type.
+function finish(error) {
+  const reason = !error ? '' : Object.getPrototypeOf(error) === Error.prototype ? error.message : error.name;
+  endCall(Boolean(error), error?.code === 'SKYDIVE_ACCESS', error?.code === 'SKYDIVE_LIMIT', String(reason ?? ''));
+}
 function call(_, {method, params}) {
   if (method === 'skydive_frame') return Promise.resolve(picture);
   if (method === 'skydive_key_frame' || method === 'skydive_stop') return Promise.resolve(true);

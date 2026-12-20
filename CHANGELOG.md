@@ -5,6 +5,7 @@
 - Rename the app from 지니 to Genie.
 - Say on the sign-in screen that this is not an official OpenAI app and can stop working.
 - Link the home screen to the Galaxydive project.
+- Say when the Skydive usage limit is reached, and log why other sessions end.
 
 ## 1.0
 

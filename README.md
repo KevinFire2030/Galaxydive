@@ -7,6 +7,16 @@
 > 손가락 하나 움직이지 않아도, 말만 하면 지니가 화면을 보고 대신 누르고 씁니다.
 > 소원은 세 가지로 끝나지 않습니다.
 
+## 소개 영상
+
+30초면 지니가 무엇인지, 어떻게 쓰는지 알 수 있어요.
+
+https://github.com/user-attachments/assets/7f4b5dcd-b3a5-45dc-afca-972098f8bb5f
+
+영상이 안 보이면 [영상 파일](docs/video/genie-intro.mp4)을 열어 보세요. 알람을 맞추는 장면은 이해를 돕는 예시 화면입니다.
+
+## About
+
 지니 is a voice assistant that operates a Samsung Galaxy phone for you. The project is called Galaxydive and is based on [Joyride](https://github.com/fundotinc/joyride), an experimental Android port of OpenAI's Skydive by [fun.inc](https://fun.inc/).
 
 The story is marketing. The genie can do what Skydive can do by tapping, swiping and typing in the apps on your phone, and it can make mistakes. Watch it closely and don't use it for payments or other things you can't undo.

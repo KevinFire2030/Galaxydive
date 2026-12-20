@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.kevinfire2030.galaxydive"
         minSdk = 33
         targetSdk = 37
-        versionCode = 28
-        versionName = "1.1"
+        versionCode = 29
+        versionName = "1.2"
         ndk { abiFilters += "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

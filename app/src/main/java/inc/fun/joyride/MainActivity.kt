@@ -133,7 +133,7 @@ class MainActivity : ComponentActivity() {
             Page.ACCESS -> SetupView(this, true, ::goBack, ::enableAccess, ::skip)
             Page.HOME -> HomeView(this, {
                 if (live) SkydiveForeground.active?.end() else startVoice()
-            }, ::options) { browse(Uri.parse("https://github.com/fundotinc/joyride")) }
+            }, ::options) { browse(Uri.parse("https://github.com/KevinFire2030/Galaxydive")) }
         }
         pages.addView(screen, MATCH_PARENT, MATCH_PARENT)
         if (intro != null) {

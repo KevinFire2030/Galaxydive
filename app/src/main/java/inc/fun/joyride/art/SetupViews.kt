@@ -244,7 +244,10 @@ internal class SetupView(
         }
         center.addView(GenieView(context, kind), FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT, Gravity.CENTER))
         addView(center, LayoutParams(MATCH_PARENT, context.dp(180), 1f))
-        addView(detail, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = context.dp(20) })
+        addView(detail, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = context.dp(if (access) 20 else 10) })
+        // Stays in place while the line above reports progress or a sign-in error.
+        if (!access) addView(context.label(context.getString(R.string.unofficial_notice), 13),
+            LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = context.dp(20) })
         addView(action, MATCH_PARENT, WRAP_CONTENT)
         addView(later, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = context.dp(12) })
     }
@@ -399,7 +402,7 @@ private class AccessArt(context: Context) : View(context) {
     }
 }
 
-internal class HomeView(context: Context, start: () -> Unit, options: (View) -> Unit, original: () -> Unit) :
+internal class HomeView(context: Context, start: () -> Unit, options: (View) -> Unit, project: () -> Unit) :
     FrameLayout(context) {
     private val art = GenieView(context, GenieView.Scene.HOME)
     // The session overlay draws the same badge in the same place, so it stays put when a session starts.
@@ -461,11 +464,11 @@ internal class HomeView(context: Context, start: () -> Unit, options: (View) -> 
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPagePadding()
-            addView(context.label("원본 프로젝트 보기", color = ink, weight = 600).apply {
+            addView(context.label("프로젝트 보기", color = ink, weight = 600).apply {
                 setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.external, 0)
                 compoundDrawablePadding = context.dp(4)
                 minimumHeight = context.dp(48)
-                setOnClickListener { original() }
+                setOnClickListener { project() }
             }, WRAP_CONTENT, WRAP_CONTENT)
             addView(context.label(context.getText(R.string.home_credit), size = 14).apply {
                 // Match the bottom baseline of the standard setup captions.

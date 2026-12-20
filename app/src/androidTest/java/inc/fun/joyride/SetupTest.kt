@@ -192,6 +192,7 @@ class SetupTest {
             }
             scenario.awaitText(context.getString(R.string.sign_in_title))
             scenario.awaitText(context.getString(R.string.sharing_notice))
+            scenario.awaitText(context.getString(R.string.unofficial_notice))
             scenario.awaitText("ChatGPT로 로그인")
             scenario.onActivity { a ->
                 val signIn = a.controls().filterIsInstance<SetupView>().single()
@@ -217,7 +218,7 @@ class SetupTest {
                 assertTrue(eligibility.movementMethod is LinkMovementMethod)
                 assertEquals("https://openai.com/index/meet-skydive/", eligibility.urls.single().url)
                 assertTrue(context.getString(R.string.switch_account) in texts)
-                assertTrue("원본 프로젝트 보기" in texts)
+                assertTrue("프로젝트 보기" in texts)
                 assertFalse("Back to home" in texts)
                 assertTrue(home.descendants().none { it is Button && it.text == "시작" && it.parent is View &&
                     (it.parent as View).visibility == View.VISIBLE })

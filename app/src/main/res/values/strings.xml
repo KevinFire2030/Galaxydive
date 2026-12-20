@@ -35,6 +35,7 @@
     <string name="sign_in_title">Genie의 마법은 ChatGPT에서 나와요</string>
     <string name="access_title">말만 하면 앱을 대신 써 드려요</string>
     <string name="sharing_notice">사용하는 동안 화면과 마이크 소리가 ChatGPT로 전송됩니다.</string>
+    <string name="unofficial_notice">OpenAI의 공식 앱이 아니에요.\n예고 없이 작동하지 않을 수 있어요.</string>
     <string name="enable_controls">%1$s 기능을 켜면 Genie가 설치된 앱을 대신 조작할 수 있어요.</string>
     <string name="access_help_title">Genie가 막혔나요?</string>
     <string name="access_help">앱 정보에서 ⋮ 를 누르고\n<b>제한된 설정 허용</b>을 선택하세요.</string>

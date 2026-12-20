@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Rename the app from 지니 to Genie.
+- Say on the sign-in screen that this is not an official OpenAI app and can stop working.
+- Link the home screen to the Galaxydive project.
 
 ## 1.0
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- End the session from any app. Tap the genie at the top center of the screen, and his name
+  turns into a stop button for a few seconds. Tap it to end. His own taps pass through to the app underneath, so he never ends it by accident.
+
 ## 1.1
 
 - Rename the app from 지니 to Genie.

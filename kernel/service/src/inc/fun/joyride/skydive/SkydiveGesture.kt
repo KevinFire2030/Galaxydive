@@ -25,12 +25,20 @@ internal class SkydiveGesture(private val ax: SkydiveWindows, private val screen
 
         fun send(done: (Boolean) -> Unit) {
             pending = true
-            dispatch(stroke) { ok ->
-                pending = false
-                if (!ok) clear()
-                if (cancelled && ok) release {}
-                done(ok && !cancelled)
-            }
+            dispatch(stroke) { finish(it, done) }
+        }
+
+        /** Only the first point decides which window receives the rest of the stroke. */
+        fun press(done: (Boolean) -> Unit) {
+            pending = true
+            begin(x, y, stroke) { finish(it, done) }
+        }
+
+        private fun finish(ok: Boolean, done: (Boolean) -> Unit) {
+            pending = false
+            if (!ok) clear()
+            if (cancelled && ok) release {}
+            done(ok && !cancelled)
         }
 
         fun clear() {
@@ -75,7 +83,7 @@ internal class SkydiveGesture(private val ax: SkydiveWindows, private val screen
         overlay.point(x, y, method == "click" || phase == "down" || (method == "drag" && phase.isEmpty()))
         when (method) {
             "skydive_cursor" -> done(true)
-            "click" -> dispatch(StrokeDescription(at(x, y), 0,
+            "click" -> begin(x, y, StrokeDescription(at(x, y), 0,
                 if (p.optString("mouse_button") == "right") 600 else 45), done)
             "drag" -> when (phase) {
                 "down" -> {
@@ -83,7 +91,7 @@ internal class SkydiveGesture(private val ax: SkydiveWindows, private val screen
                     val next = Touch(id, x, y)
                     held = next
                     main.postDelayed(next.expiry, holdLimitMs)
-                    next.send(done)
+                    next.press(done)
                 }
                 "move" -> {
                     if (touch == null) return done(false)
@@ -101,11 +109,20 @@ internal class SkydiveGesture(private val ax: SkydiveWindows, private val screen
                     val endY = p.getInt("to_y") * sy
                     val path = at(x, y).apply { lineTo(endX, endY) }
                     overlay.point(endX, endY, false, 200)
-                    dispatch(StrokeDescription(path, 0, 200), done)
+                    begin(x, y, StrokeDescription(path, 0, 200), done)
                 }
                 else -> done(false)
             }
             else -> done(false)
+        }
+    }
+
+    private fun begin(x: Float, y: Float, stroke: StrokeDescription, done: (Boolean) -> Unit) {
+        val epoch = SkydiveForeground.active?.generation
+        overlay.beneathBadge(x, y) { finished ->
+            val send = { ok: Boolean -> finished(); done(ok) }
+            // Moving the badge aside takes a moment. Drop the touch if the screen changed meanwhile.
+            if (SkydiveForeground.active?.generation == epoch) dispatch(stroke, send) else send(false)
         }
     }
 

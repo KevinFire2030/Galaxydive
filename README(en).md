@@ -43,7 +43,7 @@ The app is in Korean, so the steps below show each Korean label with its meaning
 
 To start from Quick Settings, open the **•••** menu and choose **빠른 설정에 추가** (Add to Quick Settings). To add a home screen widget, choose **홈 화면에 위젯 추가** (Add widget to home screen).
 
-While Genie is working, its portrait stays at the top center of the screen in every app. During a session, the app shares your screen and microphone audio with OpenAI. Return to Genie and tap **중지** (Stop) to end sharing. Sessions end automatically after 10 minutes.
+While Genie is working, its portrait stays at the top center of the screen in every app. During a session, the app shares your screen and microphone audio with OpenAI. When you are done, tap Genie. His name turns into **✕ 종료** (End). Tap it again to finish. Your ChatGPT usage goes down while Genie is listening, even when you are not speaking. Sessions end automatically after 10 minutes.
 
 ## How it works
 

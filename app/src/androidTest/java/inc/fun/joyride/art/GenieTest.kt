@@ -47,6 +47,36 @@ class GenieTest {
         }
     }
 
+    @Test fun sessionBadgeTurnsIntoAStopButtonBeforeItStops() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            var stopped = 0
+            val badge = GenieBadge(context) { stopped++ }
+            val home = GenieBadge(context)
+            for (view in listOf(badge, home)) {
+                view.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.UNSPECIFIED)
+                view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+            }
+            assertTrue(badge.width >= home.width)
+            assertTrue(badge.width >= context.dp(48) && badge.height >= context.dp(48))
+            assertTrue(badge.width < context.dp(90))
+            val image = Bitmap.createBitmap(badge.width, badge.height, Bitmap.Config.ARGB_8888)
+            fun tag(): Int {
+                image.eraseColor(Color.TRANSPARENT)
+                badge.draw(Canvas(image))
+                return image.getPixel(context.dp(13), context.dp(62))
+            }
+            assertEquals("His name comes first", Color.WHITE, tag())
+            assertTrue(badge.performClick())
+            assertEquals("The first tap must not stop the session", 0, stopped)
+            assertTrue(badge.armed)
+            assertEquals("Genie 중지", badge.contentDescription)
+            assertEquals(0xffd92d3a.toInt(), tag())
+            image.recycle()
+            assertTrue(badge.performClick())
+            assertEquals(1, stopped)
+        }
+    }
+
     @Test fun badgeShowsTheGenieAboveHisNameAndIgnoresTouches() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             val badge = GenieBadge(context)

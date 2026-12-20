@@ -71,14 +71,16 @@ class SkydiveForeground : android.app.Service() {
         registerReceiver(locked, IntentFilter(Intent.ACTION_SCREEN_OFF), RECEIVER_NOT_EXPORTED)
         try {
             screen = ax.getSystemService(WindowManager::class.java)!!.maximumWindowMetrics.bounds
-            controls = SkydiveOverlays(ax, timing.getJSONObject("overlay").getLong("announcementMs"))
+            controls = SkydiveOverlays(ax, timing.getJSONObject("overlay").getLong("announcementMs")) {
+                end(pill = getString(R.string.pill_stopped))
+            }
             gesture = SkydiveGesture(ax, screen, controls!!, timing.getJSONObject("input").getLong("skydiveHoldMs"))
             MainActivity.update(getString(R.string.connecting))
             StartWidget.refresh(this)
             check(ax.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME))
             peer = SkydivePeer(this, task, projection, captureSize()).also { it.start() }
             main.postDelayed(deadline, handshake.toLong())
-            main.postDelayed({ end(getString(R.string.pill_timeout), timedOut = true) },
+            main.postDelayed({ getString(R.string.pill_timeout).let { end(it, pill = it) } },
                 transport.getLong("skydiveCallMs"))
         } catch (_: Exception) { end("화면 공유를 시작하지 못했어요. 접근성 설정을 확인하고 다시 시도하세요.") }
         return START_NOT_STICKY
@@ -176,7 +178,8 @@ class SkydiveForeground : android.app.Service() {
         } catch (_: Exception) { done(false) }
     }
 
-    fun end(reason: String? = null, timedOut: Boolean = false, accessDenied: Boolean = false) {
+    /** [pill] replaces the badge for a few seconds, in whichever app is open. */
+    fun end(reason: String? = null, pill: String? = null, accessDenied: Boolean = false) {
         if (active !== this) return
         current.value = null
         ax.clearBinding()
@@ -186,9 +189,9 @@ class SkydiveForeground : android.app.Service() {
         unregisterReceiver(locked)
         peer?.close()
         val pillShown = try {
-            timedOut && reason != null && controls?.showEndPill(reason) == true
+            pill != null && controls?.showEndPill(pill) == true
         } catch (e: RuntimeException) {
-            Log.w("Galaxydive", "Could not show timeout message", e)
+            Log.w("Galaxydive", "Could not show the end message", e)
             false
         }
         if (!pillShown) controls?.close()

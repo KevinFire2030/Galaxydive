@@ -25,7 +25,7 @@
     <string name="listening">듣고 있어요</string>
     <string name="voice_greeting">소원을 말씀하세요!</string>
     <string name="working">소원을 이루는 중</string>
-    <string name="access">사용하는 동안 Genie가 보고 있는 화면을 읽고, 대신 누르고 밀고 글자를 입력합니다. 화면 공유는 따로 시작됩니다. Genie로 돌아가 중지를 누르면 조작이 끝납니다.</string>
+    <string name="access">사용하는 동안 Genie가 보고 있는 화면을 읽고, 대신 누르고 밀고 글자를 입력합니다. 화면 공유는 따로 시작됩니다. 화면 위쪽 Genie 아이콘을 누른 뒤 종료를 누르면 조작이 끝납니다.</string>
     <string name="meet_genie">램프를 문질러 Genie 부르기</string>
     <string name="greeting">저를 부르셨나요? Genie예요.</string>
     <string name="rub_hint">램프를 문질러 Genie를 불러 보세요</string>
@@ -46,10 +46,13 @@
     <string name="open_accessibility">접근성 열기</string>
     <string name="start_voice">Genie를 불러 말로 소원 빌기</string>
     <string name="stop_session">Genie 중지</string>
+    <string name="show_stop">Genie 종료 버튼 보기</string>
+    <string name="badge_stop">종료</string>
     <string name="session_active">Genie가 소원을 듣고 있어요</string>
     <string name="sign_in_channel">로그인</string>
     <string name="signing_in">ChatGPT에 로그인하는 중…</string>
     <string name="return_to_finish">Genie로 돌아가 로그인을 마치세요. 이 탭은 닫아도 됩니다.</string>
     <string name="login_cancelled">로그인을 마치지 못했어요. Genie로 돌아가 다시 시도하세요.</string>
+    <string name="pill_stopped">Genie를 종료했어요</string>
     <string name="pill_timeout">최대 사용 시간이 지나 Genie가 램프로 돌아갔어요</string>
 </resources>

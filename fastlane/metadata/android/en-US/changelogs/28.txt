@@ -1,0 +1,1 @@
+The app is now called Genie. The sign-in screen says that this is not an official OpenAI app, and Genie tells you when your Skydive usage limit is reached.

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1
 
 - Rename the app from 지니 to Genie.
 - Say on the sign-in screen that this is not an official OpenAI app and can stop working.

@@ -14,7 +14,7 @@ class SignInService : Service() {
         val channel = NotificationChannel("sign_in", getString(R.string.sign_in_channel), NotificationManager.IMPORTANCE_LOW)
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         val notification = Notification.Builder(this, channel.id)
-            .setSmallIcon(R.drawable.notification_cursor)
+            .setSmallIcon(R.drawable.notification_lamp)
             .setContentTitle(getString(R.string.signing_in))
             .setOngoing(true)
             .build()

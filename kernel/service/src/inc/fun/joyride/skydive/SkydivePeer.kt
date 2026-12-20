@@ -63,8 +63,8 @@ internal class SkydivePeer(private val owner: SkydiveForeground, private val tas
     private val calls = SkydiveCalls(owner, ::send, ::activate, { outcome ->
         when (outcome) {
             SkydiveCalls.Outcome.FINISHED -> finish(null)
-            SkydiveCalls.Outcome.FAILED -> finish("Session declined or interrupted")
-            SkydiveCalls.Outcome.ACCESS_DENIED -> finish("Skydive access denied", denied = true)
+            SkydiveCalls.Outcome.FAILED -> finish("연결이 거절되거나 중단됐어요")
+            SkydiveCalls.Outcome.ACCESS_DENIED -> finish("이 계정으로는 Skydive를 쓸 수 없어요", denied = true)
         }
     }, owner::dispatch)
     private fun finish(reason: String?, denied: Boolean = false) {
@@ -74,7 +74,7 @@ internal class SkydivePeer(private val owner: SkydiveForeground, private val tas
         if (closed) return
         scope.launch {
             if (!closed && channel?.send(DataChannel.Buffer(ByteBuffer.wrap(text.toByteArray()), false)) != true)
-                finish("Connection lost")
+                finish("연결이 끊겼어요")
         }
     }
 
@@ -83,16 +83,16 @@ internal class SkydivePeer(private val owner: SkydiveForeground, private val tas
     private val events = object : PeerEvents() {
         override fun onConnectionChange(state: PeerConnectionState) {
             if (state == PeerConnectionState.FAILED || state == PeerConnectionState.DISCONNECTED ||
-                state == PeerConnectionState.CLOSED) finish("Connection lost")
+                state == PeerConnectionState.CLOSED) finish("연결이 끊겼어요")
         }
     }
     private val listener = object : DataChannel.Observer {
         override fun onBufferedAmountChange(previous: Long) {}
         override fun onStateChange() {
-            scope.launch { if (!closed && channel?.state() == DataChannel.State.CLOSED) finish("Channel closed") }
+            scope.launch { if (!closed && channel?.state() == DataChannel.State.CLOSED) finish("연결이 닫혔어요") }
         }
         override fun onMessage(buffer: DataChannel.Buffer) {
-            if (buffer.binary || buffer.data.remaining() > 65536) return finish("Invalid message")
+            if (buffer.binary || buffer.data.remaining() > 65536) return finish("잘못된 메시지를 받아 종료했어요")
             val data = Charsets.UTF_8.decode(buffer.data).toString()
             calls.post("event", data)
         }
@@ -110,7 +110,7 @@ internal class SkydivePeer(private val owner: SkydiveForeground, private val tas
                             .put("input_window", epoch).put("frame_id", stamp).put("input_video_capture_ntp_ms", stamp)
                             .put("width", w).put("height", h))
                     }
-                }, { finish("Video encoding failed") })
+                }, { finish("화면 영상을 만들지 못했어요") })
                 stage = "H.264"
                 check(encoder.supportedCodecs.isNotEmpty())
                 val builder = PeerConnectionFactory.builder().setVideoEncoderFactory(encoder)
@@ -170,10 +170,10 @@ internal class SkydivePeer(private val owner: SkydiveForeground, private val tas
                 Description().also { peer.setRemoteDescription(it,
                     SessionDescription(SessionDescription.Type.ANSWER, answer.sdp())) }.await()
             } catch (e: SkydiveSignaling.Status) {
-                finish("Skydive HTTP ${e.code} ${e.category}", e.accessDenied())
+                finish("Skydive 연결 오류 (HTTP ${e.code} ${e.category})", e.accessDenied())
             } catch (e: Exception) {
                 Log.w("Galaxydive", "$stage failed: " + e.javaClass.simpleName)
-                finish("$stage failed")
+                finish("연결하지 못했어요 ($stage)")
             }
         }
     }
@@ -187,7 +187,7 @@ internal class SkydivePeer(private val owner: SkydiveForeground, private val tas
             try {
                 video?.adaptOutputFormat(next.first, next.second, SkydiveVideo.MAX_FPS)
                 capture?.changeCaptureFormat(next.first, next.second, SkydiveVideo.MAX_FPS)
-            } catch (_: Exception) { finish("Screen resize failed") }
+            } catch (_: Exception) { finish("화면 크기를 맞추지 못했어요") }
         }
     }
 
@@ -218,7 +218,7 @@ internal class SkydivePeer(private val owner: SkydiveForeground, private val tas
                     mic!!.setEnabled(true)
                 }
                 main.post { if (!closed) owner.connected(voice) }
-            } catch (_: Exception) { finish("Screen capture failed") }
+            } catch (_: Exception) { finish("화면을 가져오지 못했어요") }
         }
     }
 

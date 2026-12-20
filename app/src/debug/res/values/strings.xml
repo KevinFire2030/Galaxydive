@@ -1,5 +1,0 @@
-<resources>
-    <!-- Distinguish the two services when testing alongside a release install. -->
-    <string name="app_name" translatable="false">Galaxydive Dev</string>
-    <string name="controls_name" translatable="false">Galaxydive Controls (Dev)</string>
-</resources>

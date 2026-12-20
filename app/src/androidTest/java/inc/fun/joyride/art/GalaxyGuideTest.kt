@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.view.View.MeasureSpec
-import android.widget.ImageView
 import androidx.core.view.allViews
 import androidx.test.platform.app.InstrumentationRegistry
 import inc.`fun`.joyride.AccessGuide
@@ -17,19 +16,19 @@ import java.io.File
 import java.util.Locale
 
 class GalaxyGuideTest {
-    @Test fun onlyTheHelpVideoCanReplaceJoy() {
+    @Test fun onlyTheHelpGuideCanReplaceTheGenie() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         instrumentation.runOnMainSync {
             for (profile in AccessGuide.entries.filter { it != AccessGuide.ANDROID }) {
                 val page = SetupView(instrumentation.targetContext, true, {}, {}, {})
-                fun hasJoy() = page.allViews.any { it is SkyView || it.javaClass == ImageView::class.java }
+                fun hasGenie() = page.allViews.any { it is GenieView }
                 fun help(retry: Boolean) = page.showAccessHelp(retry, {}, {}, profile)
-                assertTrue(hasJoy())
+                assertTrue(hasGenie())
                 help(false)
-                assertFalse(hasJoy())
+                assertFalse(hasGenie())
                 assertEquals(1, page.allViews.count { it is GalaxyGuideView })
                 help(true)
-                assertTrue(hasJoy())
+                assertTrue(hasGenie())
                 assertFalse(page.allViews.any { it is GalaxyGuideView })
             }
         }
@@ -73,7 +72,7 @@ class GalaxyGuideTest {
         }
     }
 
-    @Test fun compactEnglishGuideFitsWithKoreanDeviceLocale() {
+    @Test fun compactGuideFitsWithLargeText() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val app = instrumentation.targetContext
         instrumentation.runOnMainSync {

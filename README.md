@@ -1,6 +1,15 @@
-# <img src="docs/icon.svg" width="40" height="40" align="absmiddle" alt=""> Galaxydive
+# <img src="docs/genie/icon.png" width="48" height="48" align="absmiddle" alt=""> 지니 (Galaxydive)
 
-Control a Samsung Galaxy phone by voice. Galaxydive is based on [Joyride](https://github.com/fundotinc/joyride), an experimental Android port of OpenAI's Skydive by [fun.inc](https://fun.inc/).
+**말만 하세요. 지니가 소원을 들어드려요.**
+
+> 천 년 동안 요술램프에 살던 지니가 새 집을 찾았습니다. 바로 당신의 갤럭시입니다.
+> 램프를 문지르면 지니가 나타납니다. "엄마한테 사진 보내 줘", "내일 아침 7시에 깨워 줘".
+> 손가락 하나 움직이지 않아도, 말만 하면 지니가 화면을 보고 대신 누르고 씁니다.
+> 소원은 세 가지로 끝나지 않습니다.
+
+지니 is a voice assistant that operates a Samsung Galaxy phone for you. The project is called Galaxydive and is based on [Joyride](https://github.com/fundotinc/joyride), an experimental Android port of OpenAI's Skydive by [fun.inc](https://fun.inc/).
+
+The story is marketing. The genie can do what Skydive can do by tapping, swiping and typing in the apps on your phone, and it can make mistakes. Watch it closely and don't use it for payments or other things you can't undo.
 
 You need:
 
@@ -9,21 +18,21 @@ You need:
 
 ## How to use
 
-1. Open the package.
+1. Rub the lamp to call the genie.
 2. Sign in with ChatGPT.
-3. Tap **Enable app access**. In Galaxy settings, go to **Accessibility → Installed apps → Galaxydive Controls** and turn on the top switch.
-4. Tap **Start**.
+3. Tap **앱 조작 허용하기**. In Galaxy settings, go to **접근성 → 설치된 앱 → 지니 제어** and turn on the top switch.
+4. Tap **시작** and say your wish.
 
-To start from Quick Settings, open the **•••** menu and choose **Add to Quick Settings**. To add a home screen widget, choose **Add Widget to Home**.
+To start from Quick Settings, open the **•••** menu and choose **빠른 설정에 추가**. To add a home screen widget, choose **홈 화면에 위젯 추가**.
 
-During a session, Galaxydive shares your screen and microphone audio with OpenAI. Return to Galaxydive and tap **Stop** to end sharing. Sessions end automatically after 10 minutes.
+While the genie is working, his portrait stays at the top center of the screen in every app. During a session, the app shares your screen and microphone audio with OpenAI. Return to 지니 and tap **중지** to end sharing. Sessions end automatically after 10 minutes.
 
 ## Develop
 
 Use JDK 21, Android SDK 37, Build Tools 37.0.0 or 36.0.0, and Node 24+. Set `JAVA_HOME` and `ANDROID_HOME`.
 
 For a debug build, run `./gradlew assembleDebug` and install `app/build/outputs/apk/debug/app-debug.apk`.
-The debug app appears as **Galaxydive Dev** with the accessibility service **Galaxydive Controls (Dev)**.
+The app appears as **지니** with the accessibility service **지니 제어**.
 
 ```sh
 ./gradlew testDebugUnitTest lintRelease
@@ -32,6 +41,8 @@ node --test tests/*.test.mjs
 ```
 
 The application ID is `io.github.kevinfire2030.galaxydive`. The source packages keep the upstream name `inc.fun.joyride` so changes from Joyride are easier to merge.
+
+The genie, lamp, launcher icon and pointer are drawn in [docs/genie/render.py](docs/genie/render.py). Run it to export every image again.
 
 The [device benchmark](docs/benchmark.md) runs locally without a ChatGPT account.
 

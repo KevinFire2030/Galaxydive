@@ -4,8 +4,12 @@
 
 - Rename the app to Galaxydive and install it as `io.github.kevinfire2030.galaxydive`,
   so it can sit alongside Joyride.
-- Add a new launcher icon and package mark. Credit Joyride on the home screen and link
-  to the original project instead of its Discord.
+- Credit Joyride on the home screen and link to the original project instead of its Discord.
+- Rename the app to 지니. Tell the story of a genie who moved from his lamp into a Galaxy phone,
+  and translate the app to Korean.
+- Replace the foil package with a magic lamp. Rub it to call the genie.
+- Draw an original genie for the launcher icon, setup, home screen, widget and pointer.
+- Keep the genie's portrait at the top center of the screen while a session is running.
 
 The entries below are from Joyride.
 

@@ -1,48 +1,54 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">Galaxydive</string>
-    <string name="skydive_access_title">Skydive isn\'t available on your account</string>
-    <string name="skydive_access_detail">Skydive is available with ChatGPT Pro in supported regions outside the EU, Switzerland and the UK. <a href="https://openai.com/index/meet-skydive/">Learn&#160;more</a></string>
-    <string name="switch_account">Switch account or workspace</string>
-    <string name="controls_name">Galaxydive Controls</string>
-    <string name="controls_wait">Connecting to Galaxydive Controls…</string>
-    <string name="controls_timeout">Galaxydive Controls didn’t connect. Tap Start to try again.</string>
-    <string name="controls_hint">Tap %1$s.\nBlocked? Return to Galaxydive.</string>
-    <string name="home_credit">Based on Joyride by <a href="https://x.com/fundotinc">fun.inc</a>\nNot affiliated with OpenAI or Samsung</string>
-    <string name="more_options">More options</string>
-    <string name="replay_setup">Replay setup</string>
-    <string name="sign_out">Sign out</string>
-    <string name="widget_name">Start Galaxydive</string>
-    <string name="widget_description">Start a voice session with Joy.</string>
-    <string name="add_widget">Add Widget to Home</string>
-    <string name="add_tile">Add to Quick Settings</string>
-    <string name="tile_active">Active</string>
-    <string name="tile_inactive">Inactive</string>
-    <string name="tile_already_added">Galaxydive is already in Quick Settings.</string>
-    <string name="manual_tile">Open Quick Settings, tap Edit, and add Galaxydive.</string>
-    <string name="manual_widget">Touch and hold an empty spot on your Home screen, then choose Widgets → Galaxydive → Start Galaxydive.</string>
+    <string name="app_name" translatable="false">지니</string>
+    <string name="skydive_access_title">이 계정으로는 Skydive를 쓸 수 없어요</string>
+    <string name="skydive_access_detail">Skydive는 EU, 스위스, 영국을 제외한 지원 지역의 ChatGPT Pro에서 쓸 수 있어요. <a href="https://openai.com/index/meet-skydive/">자세히&#160;보기</a></string>
+    <string name="switch_account">계정 또는 워크스페이스 바꾸기</string>
+    <string name="controls_name">지니 제어</string>
+    <string name="controls_wait">지니 제어에 연결하는 중…</string>
+    <string name="controls_timeout">지니 제어에 연결하지 못했어요. 시작을 눌러 다시 시도하세요.</string>
+    <string name="controls_hint">%1$s 항목을 누르세요.\n막혔다면 지니로 돌아오세요.</string>
+    <string name="home_credit"><a href="https://x.com/fundotinc">fun.inc</a>의 Joyride를 바탕으로 만들었어요\nOpenAI · 삼성과 관련 없는 앱입니다</string>
+    <string name="more_options">옵션 더보기</string>
+    <string name="replay_setup">처음부터 다시 보기</string>
+    <string name="sign_out">로그아웃</string>
+    <string name="widget_name">지니 부르기</string>
+    <string name="widget_description">지니를 불러 말로 소원을 빌어요.</string>
+    <string name="add_widget">홈 화면에 위젯 추가</string>
+    <string name="add_tile">빠른 설정에 추가</string>
+    <string name="tile_active">켜짐</string>
+    <string name="tile_inactive">꺼짐</string>
+    <string name="tile_already_added">지니가 이미 빠른 설정에 있어요.</string>
+    <string name="manual_tile">빠른 설정을 열고 편집에서 지니를 추가하세요.</string>
+    <string name="manual_widget">홈 화면의 빈 곳을 길게 누른 뒤 위젯 → 지니 → 지니 부르기를 선택하세요.</string>
     <!-- The animation paints each dot independently. -->
-    <string name="connecting" tools:ignore="TypographyEllipsis">Connecting...</string>
-    <string name="listening">Listening</string>
-    <string name="voice_greeting">"Let's ride!"</string>
-    <string name="working">Working</string>
-    <string name="access">During a session, Galaxydive reads the focused window, taps, swipes and edits text on your behalf. Screen sharing starts separately. Return to Galaxydive and tap Stop to end control.</string>
-    <string name="meet_joy">Open the foil pouch to meet Joy</string>
-    <string name="greeting">"Hi, I'm Joy."</string>
-    <string name="sharing_notice">While in use, Galaxydive shares microphone and screen input with ChatGPT.</string>
-    <string name="enable_controls">Turn on %1$s to let Joy use any apps you have installed.</string>
-    <string name="access_help_title">Did Android block Galaxydive?</string>
-    <string name="access_help">In App info, tap ⋮ and choose\n<b>Allow restricted settings</b>.</string>
-    <string name="open_app_info">Open App info</string>
-    <string name="retry_title">Back to Accessibility</string>
-    <string name="retry_help">Tap <b>^1</b>, then turn on\n<b>Use ^1</b>.</string>
-    <string name="still_blocked">Still blocked?</string>
-    <string name="open_accessibility">Open Accessibility</string>
-    <string name="start_voice">Start Galaxydive with voice</string>
-    <string name="stop_session">Stop Galaxydive</string>
-    <string name="session_active">Galaxydive is active</string>
-    <string name="sign_in_channel">Sign-in</string>
-    <string name="signing_in">Signing in to ChatGPT…</string>
-    <string name="return_to_finish">Return to Galaxydive to finish signing in. You can close this tab.</string>
-    <string name="login_cancelled">Sign-in didn’t complete. Return to Galaxydive to try again.</string>
-    <string name="pill_timeout">Max session length hit</string>
+    <string name="connecting" tools:ignore="TypographyEllipsis">지니 부르는 중...</string>
+    <string name="listening">듣고 있어요</string>
+    <string name="voice_greeting">소원을 말씀하세요!</string>
+    <string name="working">소원을 이루는 중</string>
+    <string name="access">사용하는 동안 지니가 보고 있는 화면을 읽고, 대신 누르고 밀고 글자를 입력합니다. 화면 공유는 따로 시작됩니다. 지니로 돌아가 중지를 누르면 조작이 끝납니다.</string>
+    <string name="meet_genie">램프를 문질러 지니 부르기</string>
+    <string name="greeting">저를 부르셨나요? 지니예요.</string>
+    <string name="rub_hint">램프를 문질러 지니를 불러 보세요</string>
+    <string name="story">요술램프에서 나와 이제 갤럭시에 살아요. 말만 하시면</string>
+    <string name="story_promise">어떤 소원이든 들어드릴게요.</string>
+    <string name="tagline">말만 하세요. 지니가 소원을 들어드려요.</string>
+    <string name="sign_in_title">지니의 마법은 ChatGPT에서 나와요</string>
+    <string name="access_title">말만 하면 앱을 대신 써 드려요</string>
+    <string name="sharing_notice">사용하는 동안 화면과 마이크 소리가 ChatGPT로 전송됩니다.</string>
+    <string name="enable_controls">%1$s 기능을 켜면 지니가 설치된 앱을 대신 조작할 수 있어요.</string>
+    <string name="access_help_title">지니가 막혔나요?</string>
+    <string name="access_help">앱 정보에서 ⋮ 를 누르고\n<b>제한된 설정 허용</b>을 선택하세요.</string>
+    <string name="open_app_info">앱 정보 열기</string>
+    <string name="retry_title">접근성으로 돌아가기</string>
+    <string name="retry_help"><b>^1</b> 항목을 누른 뒤\n<b>^1 사용</b>을 켜세요.</string>
+    <string name="still_blocked">아직 막혀 있나요?</string>
+    <string name="open_accessibility">접근성 열기</string>
+    <string name="start_voice">지니를 불러 말로 소원 빌기</string>
+    <string name="stop_session">지니 중지</string>
+    <string name="session_active">지니가 소원을 듣고 있어요</string>
+    <string name="sign_in_channel">로그인</string>
+    <string name="signing_in">ChatGPT에 로그인하는 중…</string>
+    <string name="return_to_finish">지니로 돌아가 로그인을 마치세요. 이 탭은 닫아도 됩니다.</string>
+    <string name="login_cancelled">로그인을 마치지 못했어요. 지니로 돌아가 다시 시도하세요.</string>
+    <string name="pill_timeout">최대 사용 시간이 지나 지니가 램프로 돌아갔어요</string>
 </resources>

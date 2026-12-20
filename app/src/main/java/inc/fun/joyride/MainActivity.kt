@@ -137,7 +137,7 @@ class MainActivity : ComponentActivity() {
         }
         pages.addView(screen, MATCH_PARENT, MATCH_PARENT)
         if (intro != null) {
-            // Cover the greeting in place. Joy stays at his final pose until the new page passes.
+            // Cover the greeting in place. The genie stays in place until the new page passes.
             intro.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
             screen.setBackgroundColor(Color.BLACK)
             screen.translationX = intro.width.toFloat()
@@ -192,21 +192,21 @@ class MainActivity : ComponentActivity() {
         if (page == Page.ACCESS && (accessStep != AccessStep.INTRO || pendingStart) && controlsEnabled) return finishSetup()
         when (val view = current) {
             is SetupView -> if (page == Page.SIGN_IN) {
-                val title = "I'm powered by ChatGPT"
-                if (finishingLogin) view.show(title, getString(R.string.sharing_notice), "Finishing sign-in…", busy = true)
-                else if (signing) view.show(title, "Finish sign-in in your browser, then return here.",
-                    if (browserUrl == null) "Opening sign-in…" else "Continue sign-in", busy = browserUrl == null)
+                val title = getString(R.string.sign_in_title)
+                if (finishingLogin) view.show(title, getString(R.string.sharing_notice), "로그인 마무리 중…", busy = true)
+                else if (signing) view.show(title, "브라우저에서 로그인을 마치고 여기로 돌아오세요.",
+                    if (browserUrl == null) "로그인 여는 중…" else "로그인 계속하기", busy = browserUrl == null)
                 else view.show(title,
                     signInError ?: getString(R.string.sharing_notice),
-                    if (login.signedIn) "Continue" else "Sign in with ChatGPT")
+                    if (login.signedIn) "계속" else "ChatGPT로 로그인")
             } else {
-                val title = "I can use any app you ask me to"
+                val title = getString(R.string.access_title)
                 val controls = getString(R.string.controls_name)
-                if (controlsEnabled) view.show(title, "You can turn off $controls in Accessibility at any time.", "Continue")
+                if (controlsEnabled) view.show(title, "접근성에서 언제든 $controls 기능을 끌 수 있어요.", "계속")
                 else if (accessStep != AccessStep.INTRO)
                     view.showAccessHelp(accessStep == AccessStep.RETRY, ::openAppInfo, ::showAccessGuide, accessGuide)
                 else view.show(title, getString(R.string.enable_controls, controls),
-                    "Enable app access", canSkip = true)
+                    "앱 조작 허용하기", canSkip = true)
             }
             is HomeView -> {
                 if ((accessDenied || awaitingLogin) && !live) {
@@ -243,7 +243,7 @@ class MainActivity : ComponentActivity() {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, "A web browser is required.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "웹 브라우저가 필요해요.", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -271,7 +271,7 @@ class MainActivity : ComponentActivity() {
             try {
                 browserUrl?.let { openSignIn(it) }
             } catch (_: ActivityNotFoundException) {
-                Toast.makeText(this, "A web browser is required.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "웹 브라우저가 필요해요.", Toast.LENGTH_LONG).show()
             }
             return
         }
@@ -313,12 +313,12 @@ class MainActivity : ComponentActivity() {
                 finishingLogin = false
                 signInError = when (failure) {
                     null -> null
-                    is ActivityNotFoundException -> "A web browser is required."
-                    is ChatLogin.Denied -> "Sign-in didn’t complete. Try again."
-                    is UnknownHostException -> "Couldn’t reach OpenAI. Check your connection and try again."
-                    is TimeoutCancellationException, is java.net.SocketTimeoutException -> "Sign-in timed out. Try again."
-                    is ChatLogin.ExchangeFailed -> "OpenAI couldn’t complete sign-in (HTTP ${failure.status}). Try again."
-                    else -> "Sign-in didn’t finish. Check your browser and try again."
+                    is ActivityNotFoundException -> "웹 브라우저가 필요해요."
+                    is ChatLogin.Denied -> "로그인을 마치지 못했어요. 다시 시도하세요."
+                    is UnknownHostException -> "OpenAI에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요."
+                    is TimeoutCancellationException, is java.net.SocketTimeoutException -> "로그인 시간이 초과됐어요. 다시 시도하세요."
+                    is ChatLogin.ExchangeFailed -> "OpenAI에서 로그인을 마치지 못했어요 (HTTP ${failure.status}). 다시 시도하세요."
+                    else -> "로그인이 끝나지 않았어요. 브라우저를 확인하고 다시 시도하세요."
                 }
                 if (failure != null) android.util.Log.w("Galaxydive", "Sign-in failed: " + failure.javaClass.simpleName)
                 visible.value?.refresh()
@@ -336,7 +336,7 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
             accessStep = AccessStep.RETRY
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, "Touch and hold Galaxydive, then tap App info.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "지니 아이콘을 길게 누른 뒤 앱 정보를 누르세요.", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -351,7 +351,7 @@ class MainActivity : ComponentActivity() {
             Toast.makeText(this, getString(hint, getString(R.string.controls_name)),
                 Toast.LENGTH_LONG).show()
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, "Open Accessibility in Android Settings.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "설정에서 접근성을 여세요.", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -387,7 +387,7 @@ class MainActivity : ComponentActivity() {
         manager.requestAddTileService(
             ComponentName(this, StartTile::class.java),
             getString(R.string.app_name),
-            Icon.createWithResource(this, R.drawable.notification_cursor),
+            Icon.createWithResource(this, R.drawable.notification_lamp),
             mainExecutor
         ) { result ->
             when (result) {
@@ -468,7 +468,7 @@ class MainActivity : ComponentActivity() {
         if (grants.firstOrNull() == PackageManager.PERMISSION_GRANTED) share()
         else {
             pendingStart = false
-            message = "Allow microphone access to start a voice session."
+            message = "소원을 들으려면 마이크 권한을 허용하세요."
             refresh()
         }
     }

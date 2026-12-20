@@ -28,7 +28,7 @@ class SkydiveForeground : android.app.Service() {
         .use { it.readText() }) }
     private val transport get() = timing.getJSONObject("transport")
     val handshake get() = transport.getInt("skydiveHandshakeMs")
-    private val deadline = Runnable { end("Connection timed out") }
+    private val deadline = Runnable { end("연결 시간이 초과됐어요") }
     private val start = SystemClock.elapsedRealtime()
     private lateinit var ax: SkydiveWindows
     private lateinit var screen: Rect
@@ -47,7 +47,7 @@ class SkydiveForeground : android.app.Service() {
     @Volatile var generation = -1L
         private set
     private val locked = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = end("Screen locked")
+        override fun onReceive(context: Context, intent: Intent) = end("화면이 잠겨 지니가 램프로 돌아갔어요")
     }
     override fun onBind(intent: Intent?) = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -62,8 +62,8 @@ class SkydiveForeground : android.app.Service() {
         val manager = getSystemService(NotificationManager::class.java)!!
         manager.createNotificationChannel(NotificationChannel("session", getString(R.string.app_name), NotificationManager.IMPORTANCE_LOW))
         val stop = PendingIntent.getService(this, 0, Intent(this, javaClass).setAction("stop"), PendingIntent.FLAG_IMMUTABLE)
-        val note = Notification.Builder(this, "session").setSmallIcon(R.drawable.notification_cursor)
-            .setContentTitle(getString(R.string.session_active)).setContentText("Tap to stop sharing and control")
+        val note = Notification.Builder(this, "session").setSmallIcon(R.drawable.notification_lamp)
+            .setContentTitle(getString(R.string.session_active)).setContentText("누르면 화면 공유와 조작을 멈춰요")
             .setContentIntent(stop).setOngoing(true).build()
         val audio = if (task.isEmpty()) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0
         startForeground(1, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION or audio)
@@ -80,7 +80,7 @@ class SkydiveForeground : android.app.Service() {
             main.postDelayed(deadline, handshake.toLong())
             main.postDelayed({ end(getString(R.string.pill_timeout), timedOut = true) },
                 transport.getLong("skydiveCallMs"))
-        } catch (_: Exception) { end("Could not start screen sharing. Check app control and try again.") }
+        } catch (_: Exception) { end("화면 공유를 시작하지 못했어요. 접근성 설정을 확인하고 다시 시도하세요.") }
         return START_NOT_STICKY
     }
 
@@ -130,7 +130,7 @@ class SkydiveForeground : android.app.Service() {
         // The encoder can still have a picture from the previous orientation queued.
         if ((width > height) != (screen.width() > screen.height())) return false
         if (w != 0 && (w != width || h != height)) {
-            end("Video resolution changed")
+            end("화면 크기가 바뀌어 종료했어요")
             return false
         }
         w = width
@@ -204,7 +204,7 @@ class SkydiveForeground : android.app.Service() {
                 if (launcher != null && ax.target()?.app == launcher) {
                     ax.startActivity(Intent(ax, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
-            }.onFailure { Log.w("Galaxydive", "Could not return to Galaxydive") }
+            }.onFailure { Log.w("Galaxydive", "Could not return to the app") }
         } else MainActivity.update(reason.orEmpty())
         val message = reason ?: "Session ended"
         if (reason != null && !pillShown && !accessDenied) Toast.makeText(this, reason, Toast.LENGTH_SHORT).show()

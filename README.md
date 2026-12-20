@@ -11,9 +11,9 @@
 
 30초면 Genie(지니)가 무엇인지, 어떻게 쓰는지 알 수 있어요.
 
-https://github.com/user-attachments/assets/7f4b5dcd-b3a5-45dc-afca-972098f8bb5f
+https://github.com/user-attachments/assets/c1c5b475-82d4-4914-befd-7b9d7fba83f8
 
-영상 속 이름 '지니'는 Genie의 이전 이름입니다. 영상이 안 보이면 [영상 파일](docs/video/genie-intro.mp4)을 열어 보세요. 알람을 맞추는 장면은 이해를 돕는 예시 화면입니다.
+영상이 안 보이면 [영상 파일](docs/video/genie-intro.mp4)을 열어 보세요. 알람을 맞추는 장면은 이해를 돕는 예시 화면입니다.
 
 ## About
 

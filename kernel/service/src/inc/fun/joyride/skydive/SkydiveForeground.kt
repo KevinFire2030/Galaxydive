@@ -47,7 +47,7 @@ class SkydiveForeground : android.app.Service() {
     @Volatile var generation = -1L
         private set
     private val locked = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = end("화면이 잠겨 지니가 램프로 돌아갔어요")
+        override fun onReceive(context: Context, intent: Intent) = end("화면이 잠겨 Genie가 램프로 돌아갔어요")
     }
     override fun onBind(intent: Intent?) = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

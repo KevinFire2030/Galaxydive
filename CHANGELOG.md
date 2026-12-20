@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Rename the app from 지니 to Genie.
+
 ## 1.0
 
 The first release of Galaxydive, based on Joyride 0.1.25.

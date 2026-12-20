@@ -336,7 +336,7 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
             accessStep = AccessStep.RETRY
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, "지니 아이콘을 길게 누른 뒤 앱 정보를 누르세요.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Genie 아이콘을 길게 누른 뒤 앱 정보를 누르세요.", Toast.LENGTH_LONG).show()
         }
     }
 

@@ -57,10 +57,10 @@ class OverlayTest {
             if (ValueAnimator.areAnimatorsEnabled()) assertTrue(frames.any { !it.sameAs(frames.first()) })
             scenario.onActivity {
                 val words = bubble.getChildAt(0) as TextView
-                val prefix = words.layout.getPrimaryHorizontal("지니 부르는 중".length).toInt() - 1
+                val prefix = words.layout.getPrimaryHorizontal("Genie 부르는 중".length).toInt() - 1
                 val fixed = frames.map { Bitmap.createBitmap(it, 0, 0, prefix, it.height) }
                 assertTrue(fixed.all { it.sameAs(fixed.first()) })
-                assertEquals("지니 부르는 중...", words.text.toString())
+                assertEquals("Genie 부르는 중...", words.text.toString())
                 pointer.targetChanged(false)
                 assertTrue(bubble.isShown)
                 pointer.targetChanged(true)

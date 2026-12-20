@@ -1,5 +1,5 @@
 <resources>
-    <string name="galaxy_hint">설치된 앱 → %1$s\n막혔다면 지니로 돌아오세요.</string>
+    <string name="galaxy_hint">설치된 앱 → %1$s\n막혔다면 Genie로 돌아오세요.</string>
     <string name="galaxy_help">제한 안내가 나왔다면 앱 정보 → ⋮ → 제한된 설정 허용을 누르세요.\n접근성에서는 설치된 앱 → %1$s 항목을 열고 맨 위 스위치를 켜세요.</string>
     <string name="galaxy_warning_only">막혔을 때만</string>
     <string name="galaxy_retry">설치된 앱에서 %1$s 항목을 찾으세요. 맨 위 스위치를 켜고 안내 창을 확인하세요.</string>
